@@ -5,6 +5,7 @@ using PawsOff.Input;
 using PawsOff.Interfaces;
 using PawsOff.UI.Buttons;
 using PawsOff.UI.ScreenCommands;
+using PawsOff.UI.TexturesFlyweight;
 using System.Collections.Generic;
 
 
@@ -16,7 +17,7 @@ namespace PawsOff.UI.ScreenStates
         private Game _gameInstance;
         private int _levelId;
 
-        public GameplayState(ScreenContext context, GameUIMediator mediator, Game gameInstance, int levelId) : base(context)
+        public GameplayState(ScreenContext context, GameUIMediator mediator, Game gameInstance, int levelId, SpriteFlyweightFactory flyweightFactory) : base(context, flyweightFactory)
         {
             _mediator = mediator;
             _gameInstance = gameInstance;
@@ -25,9 +26,9 @@ namespace PawsOff.UI.ScreenStates
 
         public override void Enter()
         {
-            _backgroundTexture = _gameInstance.Content.Load<Texture2D>("level");
+            _backgroundSprite = _flyweightFactory.GetFlyweight("level");
 
-            ICommand pauseCommand = new ChangeScreenCommand(_context, new PauseScreenState(_context, _mediator, _gameInstance, this, _levelId));
+            ICommand pauseCommand = new ChangeScreenCommand(_context, new PauseScreenState(_context, _mediator, _gameInstance, this, _levelId, _flyweightFactory));
 
             List<KeyboardKey> keys = new List<KeyboardKey>
             {

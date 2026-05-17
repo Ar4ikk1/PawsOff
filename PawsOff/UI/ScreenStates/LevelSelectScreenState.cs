@@ -5,6 +5,7 @@ using PawsOff.Input;
 using PawsOff.Interfaces;
 using PawsOff.UI.Buttons;
 using PawsOff.UI.ScreenCommands;
+using PawsOff.UI.TexturesFlyweight;
 using System.Collections.Generic;
 
 namespace PawsOff.UI.ScreenStates
@@ -14,8 +15,7 @@ namespace PawsOff.UI.ScreenStates
         private GameUIMediator _mediator;
         private Game _gameInstance;
 
-        public LevelSelectScreenState(ScreenContext context, GameUIMediator mediator, Game GameInstance)
-            : base(context)
+        public LevelSelectScreenState(ScreenContext context, GameUIMediator mediator, Game GameInstance, SpriteFlyweightFactory flyweightFactory) : base(context, flyweightFactory)
         {
             _gameInstance = GameInstance;
             _mediator = mediator;
@@ -23,13 +23,13 @@ namespace PawsOff.UI.ScreenStates
 
         public override void Enter()
         {
-            _backgroundTexture = _gameInstance.Content.Load<Texture2D>("levelMenu");
+            _backgroundSprite = _flyweightFactory.GetFlyweight("levelMenu");
 
-            ICommand backCommand = new ChangeScreenCommand(_context, new MainMenuState(_context, _mediator, _gameInstance));
+            ICommand backCommand = new ChangeScreenCommand(_context, new MainMenuState(_context, _mediator, _gameInstance, _flyweightFactory));
 
-            ICommand level1Command = new ChangeScreenCommand(_context, new GameplayState(_context, _mediator, _gameInstance, 1));
+            ICommand level1Command = new ChangeScreenCommand(_context, new GameplayState(_context, _mediator, _gameInstance, 1, _flyweightFactory));
 
-            ICommand level2Command = new ChangeScreenCommand(_context, new GameplayState(_context, _mediator, _gameInstance, 2));
+            ICommand level2Command = new ChangeScreenCommand(_context, new GameplayState(_context, _mediator, _gameInstance, 2, _flyweightFactory));
 
             List<UIButton> buttons = new List<UIButton>
             {

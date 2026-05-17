@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using PawsOff.Input;
 using PawsOff.UI.ScreenStates;
+using PawsOff.UI.TexturesFlyweight;
 
 namespace PawsOff;
 
@@ -13,6 +14,7 @@ public class Game1 : Game
     private ScreenContext _screenContext;
     private GameUIMediator _mediator;
     private InputController _inputController;
+    private SpriteFlyweightFactory _flyweightFactory;
 
     public Game1()
     {
@@ -35,10 +37,14 @@ public class Game1 : Game
         _mediator = new GameUIMediator();
         _inputController = new InputController(_mediator);
         _mediator.SetInputController(_inputController);
+        _flyweightFactory = new SpriteFlyweightFactory(Content);
+
+        string[] initialTextures = { "background", "levelMenu", "level", "pause" };
+        _flyweightFactory.PreloadTextures(initialTextures);
 
         _screenContext = new ScreenContext();
 
-        MainMenuState mainMenu = new MainMenuState(_screenContext, _mediator, this);
+        MainMenuState mainMenu = new MainMenuState(_screenContext, _mediator, this, _flyweightFactory);
         _screenContext.ChangeState(mainMenu);
 
         base.Initialize();

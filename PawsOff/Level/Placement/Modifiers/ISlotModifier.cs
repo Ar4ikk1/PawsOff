@@ -1,4 +1,5 @@
-﻿namespace PawsOff.Level.Placement.Modifiers;
+﻿
+namespace PawsOff.Level.Placement.Modifiers;
 
 public interface ISlotModifier
 {

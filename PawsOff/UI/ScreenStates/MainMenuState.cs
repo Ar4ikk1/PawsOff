@@ -5,6 +5,7 @@ using PawsOff.Input;
 using PawsOff.Interfaces;
 using PawsOff.UI.Buttons;
 using PawsOff.UI.ScreenCommands;
+using PawsOff.UI.TexturesFlyweight;
 using System.Collections.Generic;
 
 namespace PawsOff.UI.ScreenStates
@@ -14,7 +15,7 @@ namespace PawsOff.UI.ScreenStates
         private GameUIMediator _mediator;
         private Game _gameInstance;
 
-        public MainMenuState(ScreenContext context, GameUIMediator mediator, Game gameInstance) : base(context)
+        public MainMenuState(ScreenContext context, GameUIMediator mediator, Game gameInstance, SpriteFlyweightFactory flyweightFactory) : base(context, flyweightFactory)
         {
             _gameInstance = gameInstance;
             _mediator = mediator;
@@ -22,9 +23,9 @@ namespace PawsOff.UI.ScreenStates
 
         public override void Enter()
         {
-            _backgroundTexture = _gameInstance.Content.Load<Texture2D>("background");
+            _backgroundSprite = _flyweightFactory.GetFlyweight("background");
 
-            ICommand playCommand = new ChangeScreenCommand(_context, new LevelSelectScreenState(_context, _mediator, _gameInstance));
+            ICommand playCommand = new ChangeScreenCommand(_context, new LevelSelectScreenState(_context, _mediator, _gameInstance, _flyweightFactory));
 
             ICommand exitCommand = new QuitGameCommand(_gameInstance);
 

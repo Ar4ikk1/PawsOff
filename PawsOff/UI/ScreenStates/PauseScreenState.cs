@@ -5,6 +5,7 @@ using PawsOff.Input;
 using PawsOff.Interfaces;
 using PawsOff.UI.Buttons;
 using PawsOff.UI.ScreenCommands;
+using PawsOff.UI.TexturesFlyweight;
 using System.Collections.Generic;
 
 namespace PawsOff.UI.ScreenStates
@@ -16,7 +17,7 @@ namespace PawsOff.UI.ScreenStates
         private IGameState _frozenGameplayState;
         private int _levelId;
 
-        public PauseScreenState(ScreenContext context, GameUIMediator mediator, Game gameInstance, IGameState frozenGameplayState, int levelId) : base(context)
+        public PauseScreenState(ScreenContext context, GameUIMediator mediator, Game gameInstance, IGameState frozenGameplayState, int levelId, SpriteFlyweightFactory flyweightFactory) : base(context, flyweightFactory)
         {
             _mediator = mediator;
             _gameInstance = gameInstance;
@@ -26,13 +27,13 @@ namespace PawsOff.UI.ScreenStates
 
         public override void Enter()
         {
-            _backgroundTexture = _gameInstance.Content.Load<Texture2D>("pause");
+            _backgroundSprite = _flyweightFactory.GetFlyweight("pause");
 
             ICommand resumeCommand = new ChangeScreenCommand(_context, _frozenGameplayState);
 
-            ICommand restartCommand = new ChangeScreenCommand(_context, new GameplayState(_context, _mediator, _gameInstance, _levelId));
+            ICommand restartCommand = new ChangeScreenCommand(_context, new GameplayState(_context, _mediator, _gameInstance, _levelId, _flyweightFactory));
 
-            ICommand LevelSelectCommand = new ChangeScreenCommand(_context, new LevelSelectScreenState(_context, _mediator, _gameInstance));
+            ICommand LevelSelectCommand = new ChangeScreenCommand(_context, new LevelSelectScreenState(_context, _mediator, _gameInstance, _flyweightFactory));
 
             List<UIButton> buttons = new List<UIButton>
             {
@@ -57,14 +58,11 @@ namespace PawsOff.UI.ScreenStates
         {
             _frozenGameplayState.Draw(spriteBatch);
 
-            if (_backgroundTexture != null)
+            if (_backgroundSprite != null)
             {
-                int screenWidth = spriteBatch.GraphicsDevice.Viewport.Width;
-                int screenHeight = spriteBatch.GraphicsDevice.Viewport.Height;
-
                 Rectangle panelBounds = new Rectangle(460, 130, 1000, 817);
 
-                spriteBatch.Draw(_backgroundTexture, panelBounds, Color.White);
+                _backgroundSprite.Draw(spriteBatch, panelBounds, Color.White);
             }
         }
     }

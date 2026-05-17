@@ -1,17 +1,20 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using PawsOff.Interfaces;
+using PawsOff.UI.TexturesFlyweight;
 
 namespace PawsOff.UI.ScreenStates
 {
     public abstract class BaseGameState : IGameState
     {
         protected ScreenContext _context;
-        protected Texture2D _backgroundTexture;
+        protected ISpriteFlyweight _backgroundSprite;
+        protected SpriteFlyweightFactory _flyweightFactory;
 
-        public BaseGameState(ScreenContext context)
+        public BaseGameState(ScreenContext context, SpriteFlyweightFactory flyweightFactory)
         {
             _context = context;
+            _flyweightFactory = flyweightFactory;
         }
         public abstract void Enter();
 
@@ -19,11 +22,11 @@ namespace PawsOff.UI.ScreenStates
 
         public virtual void Draw(SpriteBatch spriteBatch)
         {
-            if (_backgroundTexture != null)
+            if (_backgroundSprite != null)
             {
                 Rectangle screenBounds = new Rectangle(0, 0, spriteBatch.GraphicsDevice.Viewport.Width, spriteBatch.GraphicsDevice.Viewport.Height);
 
-                spriteBatch.Draw(_backgroundTexture, screenBounds, Color.White);
+                _backgroundSprite.Draw(spriteBatch, screenBounds, Color.White);
             }
         }
     }
