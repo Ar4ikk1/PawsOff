@@ -51,7 +51,6 @@ public class Game1 : Game
 
     protected override void Update(GameTime gameTime)
     {
-
         _inputController.Update();
 
         _screenContext.Update(gameTime);
