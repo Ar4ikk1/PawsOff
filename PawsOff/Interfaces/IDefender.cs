@@ -5,8 +5,9 @@ namespace PawsOff.Interfaces;
 
 public interface IDefender
 {
+    Vector2 Position { get; }
+    int HP { get; }
     void TakeDamage(int damage);
-    IProjectile Shoot();
     void Disappear();
 
     void Update(GameTime gameTime);

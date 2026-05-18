@@ -5,7 +5,7 @@ namespace PawsOff.Interfaces;
 
 public interface ICat
 {
-
+    Vector2 Position { get; }
     void Walk();
     void AttackObstacle();
     void TakeDamageAndEffect(int damage, object effect);
