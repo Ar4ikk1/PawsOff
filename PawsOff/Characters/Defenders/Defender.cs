@@ -11,7 +11,7 @@ public class Defender : IDefender
 {
     public Guid Id { get; set; }
     public Vector2 Position { get; private set; }
-    private int _healthPoints { get; set; }
+    public int HealthPoints { get; private set; }
     private bool _isDead = false;
 
     private IDefenderStrategy _strategy;
@@ -25,7 +25,7 @@ public class Defender : IDefender
     {
         Id = Guid.NewGuid();
         Position = position;
-        _healthPoints = maxHp;
+        HealthPoints = maxHp;
         _sprite = sprite;
         _strategy = strategy;
         _mediator = mediator;
@@ -45,9 +45,9 @@ public class Defender : IDefender
     {
         if (_isDead) return;
 
-        _healthPoints -= damage;
+        HealthPoints -= damage;
 
-        if (_healthPoints <= 0)
+        if (HealthPoints <= 0)
         {
             _isDead = true;
             Disappear();
@@ -62,11 +62,11 @@ public class Defender : IDefender
         _sprite = null;
     }
 
-    public void Draw(SpriteBatch spriteBatch)
+    public void Draw(SpriteBatch spriteBatch, Color tint)
     {
         if (!_isDead)
         {
-            _sprite.Draw(spriteBatch, HitBox, Color.White);
+            _sprite.Draw(spriteBatch, HitBox, tint);
         }
     }
 

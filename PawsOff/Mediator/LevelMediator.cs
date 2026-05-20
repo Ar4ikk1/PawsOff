@@ -165,7 +165,7 @@ public class LevelMediator : ILevelMediator
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        foreach (var defender in _defenders) defender.Draw(spriteBatch);
+        foreach (var defender in _defenders) defender.Draw(spriteBatch, Color.White);
 
         foreach (var cat in _cats) cat.Draw(spriteBatch);
 

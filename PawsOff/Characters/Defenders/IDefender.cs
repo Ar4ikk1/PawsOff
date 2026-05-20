@@ -10,9 +10,8 @@ public interface IDefender
     public void TakeDamage(int damage);
     Guid Id { get; }
     Vector2 Position { get; }
-    // int HP { get; }
     void Disappear();
-    //
     void Update(GameTime gameTime);
-    void Draw(SpriteBatch spriteBatch);
+    void Draw(SpriteBatch spriteBatch, Color tint);
+    int HealthPoints { get; }
 }
