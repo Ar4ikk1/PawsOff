@@ -6,11 +6,6 @@ namespace PawsOff.Level.LevelBuilders;
 
 public class LevelTwoBuilder : AbstractLevelBuilder
 {
-    public override void SetBackground()
-    {
-        //TODO
-    }
-
     public override void SetLevelGraph()
     {
         var node0 = new RoomNode(new Vector2(980f, 555f), RoomNodeType.Table, 2);

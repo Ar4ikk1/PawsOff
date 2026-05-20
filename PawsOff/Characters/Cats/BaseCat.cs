@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using PawsOff.Characters.Cats.State;
 using PawsOff.Characters.Cats.Strategy;
+using PawsOff.Interfaces;
 using PawsOff.Level.Graph;
 using PawsOff.Mediator;
 using PawsOff.UI.TexturesFlyweight;
@@ -11,7 +12,7 @@ namespace PawsOff.Characters.Cats;
 
 public class BaseCat : ICat
 {
-    private SharedSpriteFlyweight _flyweight;
+    private ISpriteFlyweight _flyweight;
     public RoomNode TargetNode;
     public int Power { get; private set; }
     public Color Tint { get; set; } = Color.White;

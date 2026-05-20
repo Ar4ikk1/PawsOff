@@ -24,7 +24,7 @@ public class ThornsDecorator : DefenderDecorator
 
         if (attacker != null)
         {
-            //attacker.TakeDamage(_thornsDamage);
+            attacker.TakeDamage(_thornsDamage);
         }
     }
     public override void Draw(SpriteBatch spriteBatch, Color tint)

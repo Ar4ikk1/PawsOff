@@ -7,9 +7,8 @@ using PawsOff.Level.Scenario;
 
 namespace PawsOff.Level;
 
-public class Level
+public class LevelModel
 {
-    public required Texture2D Background { get; init; }
     public required List<RoomNode> StartNodes { get; init; }
     public required List<RoomNode> TargetNodes { get; init; }
     public required Queue<ScenarioStep> ScenarioLevel { get; init; }

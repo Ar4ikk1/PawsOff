@@ -9,7 +9,6 @@ namespace PawsOff.Level.LevelBuilders;
 
 public abstract class AbstractLevelBuilder
 {
-    protected Texture2D _background;
     protected Queue<ScenarioStep> _scenarioLevel;
     protected List<PlacementSlot> _slotsLocationDefenders;
     protected List<RoomNode> _startNodes;
@@ -21,7 +20,6 @@ public abstract class AbstractLevelBuilder
     }
 
 
-    public abstract void SetBackground();
     public abstract void SetLevelGraph();
     public abstract void SetScenarioLevel();
     public abstract void SetSlotsLocationDefenders();
@@ -47,18 +45,16 @@ public abstract class AbstractLevelBuilder
         }
     }
 
-    public Level GetResult()
+    public LevelModel GetResult()
     {
-        if (_background == null ||
-            _startNodes == null || _startNodes.Count < 1 ||
+        if (_startNodes == null || _startNodes.Count < 1 ||
             _targetNodes == null || _targetNodes.Count < 1 ||
-            _scenarioLevel == null || _scenarioLevel.Count < 1 ||
+            _scenarioLevel == null /*|| _scenarioLevel.Count < 1*/ ||//TODO
             _slotsLocationDefenders == null || _slotsLocationDefenders.Count < 1)
             throw new InvalidOperationException();
 
-        var result = new Level
+        var result = new LevelModel
         {
-            Background = _background,
             StartNodes = _startNodes,
             TargetNodes = _targetNodes,
             ScenarioLevel = _scenarioLevel,
@@ -70,7 +66,6 @@ public abstract class AbstractLevelBuilder
 
     private void Reset()
     {
-        _background = null;
         _startNodes = new List<RoomNode>();
         _targetNodes = new List<RoomNode>();
         _scenarioLevel = new Queue<ScenarioStep>();
