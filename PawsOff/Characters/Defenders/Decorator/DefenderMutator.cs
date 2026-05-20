@@ -14,7 +14,7 @@ public class DefenderMutator
 
     public IDefender Mutate(IDefender baseDefender, ILevelMediator mediator)
     {
-        double roll = _random.NextDouble();
+        var roll = _random.NextDouble();
 
         if (roll < 0.10)
         {
@@ -22,15 +22,9 @@ public class DefenderMutator
             return new ThornsDecorator(shielded, mediator, 1);
         }
 
-        if (roll < 0.30)
-        {
-            return new ThornsDecorator(baseDefender, mediator, 1);
-        }
+        if (roll < 0.30) return new ThornsDecorator(baseDefender, mediator, 1);
 
-        if (roll < 0.60)
-        {
-            return new ShieldDecorator(baseDefender, 3);
-        }
+        if (roll < 0.60) return new ShieldDecorator(baseDefender, 3);
 
         return baseDefender;
     }

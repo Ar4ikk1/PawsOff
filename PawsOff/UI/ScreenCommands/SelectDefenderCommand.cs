@@ -6,8 +6,8 @@ namespace PawsOff.UI.ScreenCommands;
 
 public class SelectDefenderCommand : ICommand
 {
-    private PlacementController _placementController;
-    private DefenderType _defenderType;
+    private readonly DefenderType _defenderType;
+    private readonly PlacementController _placementController;
 
     public SelectDefenderCommand(PlacementController placementController, DefenderType defenderType)
     {

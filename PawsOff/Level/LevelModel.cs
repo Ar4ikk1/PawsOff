@@ -1,6 +1,4 @@
 ﻿using System.Collections.Generic;
-using Microsoft.Xna.Framework.Graphics;
-using PawsOff.Interfaces;
 using PawsOff.Level.Graph;
 using PawsOff.Level.Placement;
 using PawsOff.Level.Scenario;

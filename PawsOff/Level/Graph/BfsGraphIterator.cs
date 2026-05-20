@@ -5,9 +5,9 @@ namespace PawsOff.Level.Graph;
 
 public class BfsGraphIterator : IIterator<RoomNode>
 {
-    private RoomGraph _graph;
-    private Queue<RoomNode> _queue;
-    private HashSet<RoomNode> _visited;
+    private readonly RoomGraph _graph;
+    private readonly Queue<RoomNode> _queue;
+    private readonly HashSet<RoomNode> _visited;
     private RoomNode _current;
 
     public BfsGraphIterator(RoomGraph graph)

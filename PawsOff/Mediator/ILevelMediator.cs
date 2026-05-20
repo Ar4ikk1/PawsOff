@@ -11,7 +11,7 @@ public interface ILevelMediator
     int CatsCount { get; }
     bool IsChickenDead { get; }
     void SetTargetPosition(Vector2 position);
-    void CheckCatGoTo(ICat cat, Vector2 exactPosition, Rectangle targetCoords); // Змінена сигнатура
+    void CheckCatGoTo(ICat cat, Vector2 exactPosition, Rectangle targetCoords);
     void CheckProjectileMovement(IProjectile projectile);
     void TransmitProjectileImpact(IProjectile projectile);
     void NotifyCatDestroyed(ICat cat);

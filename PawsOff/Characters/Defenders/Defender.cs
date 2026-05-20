@@ -9,16 +9,13 @@ namespace PawsOff.Characters.Defenders;
 
 public class Defender : IDefender
 {
-    public Guid Id { get; set; }
-    public Vector2 Position { get; private set; }
-    public int HealthPoints { get; private set; }
-    private bool _isDead = false;
-
-    private IDefenderStrategy _strategy;
+    private readonly int _height;
+    private readonly int _width;
+    private bool _isDead;
     private ILevelMediator _mediator;
     private ISpriteFlyweight _sprite;
-    private int _width;
-    private int _height;
+
+    private IDefenderStrategy _strategy;
 
     public Defender(Vector2 position, int maxHp, ISpriteFlyweight sprite, IDefenderStrategy strategy,
         ILevelMediator mediator, int width, int height)
@@ -32,6 +29,10 @@ public class Defender : IDefender
         _width = width;
         _height = height;
     }
+
+    public Guid Id { get; set; }
+    public Vector2 Position { get; }
+    public int HealthPoints { get; private set; }
 
     public Rectangle HitBox => new((int)Position.X, (int)Position.Y, _width, _height);
 
@@ -64,18 +65,12 @@ public class Defender : IDefender
 
     public void Draw(SpriteBatch spriteBatch, Color tint)
     {
-        if (!_isDead)
-        {
-            _sprite.Draw(spriteBatch, HitBox, tint);
-        }
+        if (!_isDead) _sprite.Draw(spriteBatch, HitBox, tint);
     }
 
     public override bool Equals(object? obj)
     {
-        if (obj is IDefender other) // Було Defender, стало IDefender
-        {
-            return Id == other.Id;
-        }
+        if (obj is IDefender other) return Id == other.Id;
         return false;
     }
 

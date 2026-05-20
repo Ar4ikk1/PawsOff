@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using Microsoft.Xna.Framework.Graphics;
 using PawsOff.Characters.Cats.FactoryMethod;
 using PawsOff.Level.Graph;
 using PawsOff.Level.Placement;
@@ -22,7 +21,7 @@ public abstract class AbstractLevelBuilder
     }
 
     public abstract void SetLevelGraph();
-    // Оновлена сигнатура: тепер білдер отримує фабрики для створення сценарію
+
     public abstract void SetScenarioLevel(CatFactory fluffyFactory, CatFactory banditFactory, ILevelMediator mediator);
     public abstract void SetSlotsLocationDefenders();
 

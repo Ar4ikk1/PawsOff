@@ -13,29 +13,11 @@ public abstract class DefenderDecorator : IDefender
         _innerDefender = innerDefender;
     }
 
-    public virtual Guid Id
-    {
-        get
-        {
-            return _innerDefender.Id;
-        }
-    }
+    public virtual int HP => _innerDefender.HealthPoints;
 
-    public virtual Vector2 Position
-    {
-        get
-        {
-            return _innerDefender.Position;
-        }
-    }
+    public virtual Guid Id => _innerDefender.Id;
 
-    public virtual int HP
-    {
-        get
-        {
-            return _innerDefender.HealthPoints;
-        }
-    }
+    public virtual Vector2 Position => _innerDefender.Position;
 
     public virtual void Update(GameTime gameTime)
     {
@@ -59,7 +41,8 @@ public abstract class DefenderDecorator : IDefender
         _innerDefender.Draw(spriteBatch, tint);
     }
 
-    public int HealthPoints =>  _innerDefender.HealthPoints;
+    public int HealthPoints => _innerDefender.HealthPoints;
+
     public override bool Equals(object obj)
     {
         if (obj is IDefender other) return Id == other.Id;

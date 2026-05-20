@@ -1,6 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using PawsOff.Characters.Cats;
 using PawsOff.Mediator;
 
 namespace PawsOff.Characters.Defenders.Decorator;
@@ -20,16 +19,14 @@ public class ThornsDecorator : DefenderDecorator
     {
         base.TakeDamage(damage);
 
-        ICat attacker = _mediator.GetClosestCatToPosition(Position);
+        var attacker = _mediator.GetClosestCatToPosition(Position);
 
-        if (attacker != null)
-        {
-            attacker.TakeDamage(_thornsDamage);
-        }
+        if (attacker != null) attacker.TakeDamage(_thornsDamage);
     }
+
     public override void Draw(SpriteBatch spriteBatch, Color tint)
     {
-        Color thornsTint = Color.Lerp(tint, Color.Red, 0.5f);
+        var thornsTint = Color.Lerp(tint, Color.Red, 0.5f);
 
         base.Draw(spriteBatch, thornsTint);
     }

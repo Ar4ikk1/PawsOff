@@ -1,7 +1,6 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using PawsOff.Characters.Defenders.DefenderStrategy;
-using PawsOff.Interfaces;
 using PawsOff.Mediator;
 using PawsOff.UI.TexturesFlyweight;
 
@@ -33,8 +32,8 @@ public class ConcreteDefenderCreator : DefenderCreator
 
     private IDefender CreateWoollyBully(Vector2 position, ILevelMediator mediator)
     {
-        ISpriteFlyweight sprite = _spriteFactory.GetFlyweight("Defenders/WoollyBully");
-        ISpriteFlyweight projectileSprite = _spriteFactory.GetFlyweight("Projectiles/YarnBall");
+        var sprite = _spriteFactory.GetFlyweight("Defenders/WoollyBully");
+        var projectileSprite = _spriteFactory.GetFlyweight("Projectiles/YarnBall");
 
         IDefenderStrategy strategy = new WoollyBullyStrategy(projectileSprite);
 
@@ -43,8 +42,8 @@ public class ConcreteDefenderCreator : DefenderCreator
 
     private IDefender CreateBadKittySpray(Vector2 position, ILevelMediator mediator)
     {
-        ISpriteFlyweight sprite = _spriteFactory.GetFlyweight("Defenders/BadKittySpray");
-        ISpriteFlyweight projectileSprite = _spriteFactory.GetFlyweight("Projectiles/WaterSpray");
+        var sprite = _spriteFactory.GetFlyweight("Defenders/BadKittySpray");
+        var projectileSprite = _spriteFactory.GetFlyweight("Projectiles/WaterSpray");
 
         IDefenderStrategy strategy = new BadKittySprayStrategy(projectileSprite);
 

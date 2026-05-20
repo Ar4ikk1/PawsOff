@@ -8,21 +8,17 @@ namespace PawsOff.Characters.Projectiles;
 
 public class YarnBallProjectile : IProjectile
 {
-    public Guid Id { get; set; }
-    public Vector2 Position { get; private set; }
-    private Vector2 _targetCoordinates;
-    private GameTime _gameTime;
+    private readonly int _height;
 
-    private ISpriteFlyweight _sprite;
+    private readonly float _speed = 400f;
+
+    private readonly int _width;
+    private GameTime _gameTime;
+    private bool _isDestroyed;
     private ILevelMediator _mediator;
 
-    private float _speed = 400f;
-    private bool _isDestroyed = false;
-
-    private int _width, _height;
-
-    public Effect AttackEffect { get; private set; }
-    public int AttackPower { get; private set; }
+    private ISpriteFlyweight _sprite;
+    private Vector2 _targetCoordinates;
 
     public YarnBallProjectile(Vector2 startPosition, Vector2 targetPosition, ISpriteFlyweight sprite,
         ILevelMediator mediator, int width, int height, Effect attackEffect, int attackPower)
@@ -38,13 +34,19 @@ public class YarnBallProjectile : IProjectile
         AttackPower = attackPower;
     }
 
-    public Rectangle HitBox => new Rectangle((int)Position.X, (int)Position.Y, _width, _height);
+    public Guid Id { get; set; }
+    public Vector2 Position { get; private set; }
+
+    public Effect AttackEffect { get; }
+    public int AttackPower { get; }
+
+    public Rectangle HitBox => new((int)Position.X, (int)Position.Y, _width, _height);
 
     public void GoTo(Vector2 targetCoordinates)
     {
         _targetCoordinates = targetCoordinates;
-        Vector2 direction = _targetCoordinates - Position;
-        float distance = direction.Length();
+        var direction = _targetCoordinates - Position;
+        var distance = direction.Length();
         direction.Normalize();
         Position += direction * _speed * (float)_gameTime.ElapsedGameTime.TotalSeconds;
     }
@@ -77,18 +79,12 @@ public class YarnBallProjectile : IProjectile
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        if (!_isDestroyed && _sprite != null)
-        {
-            _sprite.Draw(spriteBatch, Position, Color.White);
-        }
+        if (!_isDestroyed && _sprite != null) _sprite.Draw(spriteBatch, Position, Color.White);
     }
 
     public override bool Equals(object? obj)
     {
-        if (obj is YarnBallProjectile other)
-        {
-            return Id == other.Id;
-        }
+        if (obj is YarnBallProjectile other) return Id == other.Id;
 
         return false;
     }

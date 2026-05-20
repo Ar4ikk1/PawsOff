@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using PawsOff.Input;
@@ -6,64 +7,66 @@ using PawsOff.Interfaces;
 using PawsOff.UI.Buttons;
 using PawsOff.UI.ScreenCommands;
 using PawsOff.UI.TexturesFlyweight;
-using System.Collections.Generic;
 
-namespace PawsOff.UI.ScreenStates
+namespace PawsOff.UI.ScreenStates;
+
+public class PauseScreenState : BaseGameState
 {
-    public class PauseScreenState : BaseGameState
+    private readonly IGameState _frozenGameplayState;
+    private readonly Game _gameInstance;
+    private readonly int _levelId;
+    private readonly GameUIMediator _mediator;
+
+    public PauseScreenState(ScreenContext context, GameUIMediator mediator, Game gameInstance,
+        IGameState frozenGameplayState, int levelId, SpriteFlyweightFactory flyweightFactory) : base(context,
+        flyweightFactory)
     {
-        private GameUIMediator _mediator;
-        private Game _gameInstance;
-        private IGameState _frozenGameplayState;
-        private int _levelId;
+        _mediator = mediator;
+        _gameInstance = gameInstance;
+        _frozenGameplayState = frozenGameplayState;
+        _levelId = levelId;
+    }
 
-        public PauseScreenState(ScreenContext context, GameUIMediator mediator, Game gameInstance, IGameState frozenGameplayState, int levelId, SpriteFlyweightFactory flyweightFactory) : base(context, flyweightFactory)
+    public override void Enter()
+    {
+        _backgroundSprite = _flyweightFactory.GetFlyweight("pause");
+
+        ICommand resumeCommand = new ChangeScreenCommand(_context, _frozenGameplayState);
+
+        ICommand restartCommand = new ChangeScreenCommand(_context,
+            new GameplayState(_context, _mediator, _gameInstance, _levelId, _flyweightFactory));
+
+        ICommand LevelSelectCommand = new ChangeScreenCommand(_context,
+            new LevelSelectScreenState(_context, _mediator, _gameInstance, _flyweightFactory));
+
+        var buttons = new List<UIButton>
         {
-            _mediator = mediator;
-            _gameInstance = gameInstance;
-            _frozenGameplayState = frozenGameplayState;
-            _levelId = levelId;
-        }
+            new(_mediator, new Rectangle(780, 395, 350, 115), resumeCommand),
+            new(_mediator, new Rectangle(780, 550, 350, 115), restartCommand),
+            new(_mediator, new Rectangle(780, 705, 350, 115), LevelSelectCommand)
+        };
 
-        public override void Enter()
+        var keys = new List<KeyboardKey>
         {
-            _backgroundSprite = _flyweightFactory.GetFlyweight("pause");
+            new(_mediator, Keys.Escape, resumeCommand)
+        };
 
-            ICommand resumeCommand = new ChangeScreenCommand(_context, _frozenGameplayState);
+        _mediator.SetCurrentScreenElements(buttons, keys);
+    }
 
-            ICommand restartCommand = new ChangeScreenCommand(_context, new GameplayState(_context, _mediator, _gameInstance, _levelId, _flyweightFactory));
+    public override void Update(GameTime gameTime)
+    {
+    }
 
-            ICommand LevelSelectCommand = new ChangeScreenCommand(_context, new LevelSelectScreenState(_context, _mediator, _gameInstance, _flyweightFactory));
+    public override void Draw(SpriteBatch spriteBatch)
+    {
+        _frozenGameplayState.Draw(spriteBatch);
 
-            List<UIButton> buttons = new List<UIButton>
-            {
-                new UIButton(_mediator, new Rectangle(780, 395, 350, 115), resumeCommand),
-                new UIButton(_mediator, new Rectangle(780, 550, 350, 115), restartCommand),
-                new UIButton(_mediator, new Rectangle(780, 705, 350, 115), LevelSelectCommand)
-            };
-
-            List<KeyboardKey> keys = new List<KeyboardKey>
-            {
-                new KeyboardKey(_mediator, Keys.Escape, resumeCommand)
-            };
-
-            _mediator.SetCurrentScreenElements(buttons, keys);
-        }
-
-        public override void Update(GameTime gameTime)
+        if (_backgroundSprite != null)
         {
-        }
+            var panelBounds = new Rectangle(460, 130, 1000, 817);
 
-        public override void Draw(SpriteBatch spriteBatch)
-        {
-            _frozenGameplayState.Draw(spriteBatch);
-
-            if (_backgroundSprite != null)
-            {
-                Rectangle panelBounds = new Rectangle(460, 130, 1000, 817);
-
-                _backgroundSprite.Draw(spriteBatch, panelBounds, Color.White);
-            }
+            _backgroundSprite.Draw(spriteBatch, panelBounds, Color.White);
         }
     }
 }

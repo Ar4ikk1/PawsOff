@@ -50,17 +50,14 @@ public class LevelOneBuilder : AbstractLevelBuilder
 
     public override void SetScenarioLevel(CatFactory fluffyFactory, CatFactory banditFactory, ILevelMediator mediator)
     {
-        // ХВИЛЯ 1: Один Fluffy (через 3 сек після старту)
         _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 3f));
 
-        // ХВИЛЯ 2: Два Fluffy
-        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 5f)); 
-        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 0.8f)); // Затримка 0.8с
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 5f));
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator),
+            0.8f));
 
-        // ХВИЛЯ 3: Один WetBandit
         _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(banditFactory, _startNodes, mediator), 5f));
 
-        // ХВИЛЯ 4 (БОС): Три коти з інтервалом
         _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(banditFactory, _startNodes, mediator), 5f));
         _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 0.8f));
         _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 0.8f));

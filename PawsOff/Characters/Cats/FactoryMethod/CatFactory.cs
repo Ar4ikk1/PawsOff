@@ -6,8 +6,8 @@ namespace PawsOff.Characters.Cats.FactoryMethod;
 
 public abstract class CatFactory
 {
-    protected ILevelMediator _mediator;
     protected SpriteFlyweightFactory _flyweightFactory;
+    protected ILevelMediator _mediator;
 
     public CatFactory(ILevelMediator mediator, SpriteFlyweightFactory flyweightFactory)
     {
@@ -15,6 +15,6 @@ public abstract class CatFactory
         _flyweightFactory = flyweightFactory;
     }
 
-    // Той самий Фабричний метод
+
     public abstract ICat CreateCat(RoomNode spawnNode);
 }

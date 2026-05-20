@@ -5,7 +5,8 @@ namespace PawsOff.Level.LevelBuilders;
 
 public class LevelDirector
 {
-    public void BuildLevel(AbstractLevelBuilder levelBuilder, CatFactory fluffyFactory, CatFactory banditFactory, ILevelMediator mediator)
+    public void BuildLevel(AbstractLevelBuilder levelBuilder, CatFactory fluffyFactory, CatFactory banditFactory,
+        ILevelMediator mediator)
     {
         levelBuilder.SetLevelGraph();
         levelBuilder.CountNodesToTarget();

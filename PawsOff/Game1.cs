@@ -8,13 +8,13 @@ namespace PawsOff;
 
 public class Game1 : Game
 {
-    private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
+    private readonly GraphicsDeviceManager _graphics;
+    private SpriteFlyweightFactory _flyweightFactory;
+    private InputController _inputController;
+    private GameUIMediator _mediator;
 
     private ScreenContext _screenContext;
-    private GameUIMediator _mediator;
-    private InputController _inputController;
-    private SpriteFlyweightFactory _flyweightFactory;
+    private SpriteBatch _spriteBatch;
 
     public Game1()
     {
@@ -44,7 +44,7 @@ public class Game1 : Game
 
         _screenContext = new ScreenContext();
 
-        MainMenuState mainMenu = new MainMenuState(_screenContext, _mediator, this, _flyweightFactory);
+        var mainMenu = new MainMenuState(_screenContext, _mediator, this, _flyweightFactory);
         _screenContext.ChangeState(mainMenu);
 
         base.Initialize();

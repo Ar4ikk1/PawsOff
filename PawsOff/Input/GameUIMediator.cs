@@ -1,78 +1,71 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
-using PawsOff.UI.Buttons;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using PawsOff.Interfaces;
+using PawsOff.UI.Buttons;
 
-namespace PawsOff.Input
+namespace PawsOff.Input;
+
+public class GameUIMediator
 {
-    public class GameUIMediator
+    private InputController _inputController;
+    private List<KeyboardKey> _keyboardKeys;
+    private List<UIButton> _uiButtons;
+
+    private ICommand _unhandledClickCommand;
+
+    public GameUIMediator()
     {
-        private InputController _inputController;
-        private List<UIButton> _uiButtons;
-        private List<KeyboardKey> _keyboardKeys;
+        _uiButtons = new List<UIButton>();
+        _keyboardKeys = new List<KeyboardKey>();
+    }
 
-        private ICommand _unhandledClickCommand;
+    public void SetInputController(InputController inputController)
+    {
+        _inputController = inputController;
+    }
 
-        public GameUIMediator()
-        {
-            _uiButtons = new List<UIButton>();
-            _keyboardKeys = new List<KeyboardKey>();
-        }
+    public void SetCurrentScreenElements(List<UIButton> buttons, List<KeyboardKey> keys,
+        ICommand unhandledClickCommand = null)
+    {
+        _uiButtons = buttons ?? new List<UIButton>();
+        _keyboardKeys = keys ?? new List<KeyboardKey>();
+        _unhandledClickCommand = unhandledClickCommand;
+    }
 
-        public void SetInputController(InputController inputController)
-        {
-            _inputController = inputController;
-        }
+    public Point GetCurrentMousePosition()
+    {
+        return _inputController?.CurrentMousePosition ?? Point.Zero;
+    }
 
-        public void SetCurrentScreenElements(List<UIButton> buttons, List<KeyboardKey> keys, ICommand unhandledClickCommand = null)
-        {
-            _uiButtons = buttons ?? new List<UIButton>();
-            _keyboardKeys = keys ?? new List<KeyboardKey>();
-            _unhandledClickCommand = unhandledClickCommand;
-        }
+    public void OnMouseClick()
+    {
+        if (_inputController == null) return;
 
-        public Point GetCurrentMousePosition()
-        {
-            return _inputController?.CurrentMousePosition ?? Point.Zero;
-        }
+        var clickPosition = _inputController.CurrentMousePosition;
+        var handledByUI = false;
 
-        public void OnMouseClick()
-        {
-            if (_inputController == null) return;
-
-            Point clickPosition = _inputController.CurrentMousePosition;
-            bool handledByUI = false;
-
-            foreach (var button in _uiButtons)
+        foreach (var button in _uiButtons)
+            if (button.Bounds.Contains(clickPosition))
             {
-                if (button.Bounds.Contains(clickPosition))
-                {
-                    button.OnClick(); 
-                    handledByUI = true;
-                    break;
-                }
+                button.OnClick();
+                handledByUI = true;
+                break;
             }
-            if (!handledByUI)
+
+        if (!handledByUI) _unhandledClickCommand?.Execute();
+    }
+
+    public void OnKeyPressed()
+    {
+        if (_inputController == null) return;
+
+        var pressedKey = _inputController.LastPressedKey;
+
+        foreach (var keyElement in _keyboardKeys)
+            if (keyElement.TargetKey == pressedKey)
             {
-                _unhandledClickCommand?.Execute();
+                keyElement.OnClick();
+                break;
             }
-        }
-
-        public void OnKeyPressed()
-        {
-            if (_inputController == null) return;
-
-            Keys pressedKey = _inputController.LastPressedKey;
-
-            foreach (var keyElement in _keyboardKeys)
-            {
-                if (keyElement.TargetKey == pressedKey)
-                {
-                    keyElement.OnClick();
-                    break;
-                }
-            }
-        }
     }
 }

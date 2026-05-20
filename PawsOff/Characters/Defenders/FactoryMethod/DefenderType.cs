@@ -2,6 +2,6 @@
 
 public enum DefenderType
 {
-        WoollyBully,
-        BadKittySpray
+    WoollyBully,
+    BadKittySpray
 }

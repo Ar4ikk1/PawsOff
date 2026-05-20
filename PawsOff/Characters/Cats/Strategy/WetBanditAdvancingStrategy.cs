@@ -6,42 +6,38 @@ namespace PawsOff.Characters.Cats.Strategy;
 
 public class WetBanditAdvancingStrategy : ICatAdvancingStrategy
 {
-    private static readonly Random _random = new Random();
     private const int MaxJumpHeight = 3;
-    public bool IsImmuneTo(Effect effect) => effect == Effect.FreezeEffect;
+    private static readonly Random _random = new();
+
+    public bool IsImmuneTo(Effect effect)
+    {
+        return effect == Effect.FreezeEffect;
+    }
 
     public RoomNode ChooseNextNode(RoomNode currentNode)
     {
         var reachableNeighbors = currentNode.Neighbors.Where(n => n.Height <= MaxJumpHeight).ToList();
         if (!reachableNeighbors.Any()) return currentNode;
 
-        int minDistance = reachableNeighbors.Min(n => n.DistanceToTarget);
+        var minDistance = reachableNeighbors.Min(n => n.DistanceToTarget);
         var candidates = reachableNeighbors.Where(n => n.DistanceToTarget == minDistance).ToList();
 
-        // Зважений рандом (вищій ноді віддається перевага)
-        int totalWeight = candidates.Sum(c => c.Height + 1);
-        int randomValue = _random.Next(totalWeight);
-        
-        int cumulativeWeight = 0;
+        var totalWeight = candidates.Sum(c => c.Height + 1);
+        var randomValue = _random.Next(totalWeight);
+
+        var cumulativeWeight = 0;
         foreach (var candidate in candidates)
         {
-            cumulativeWeight += (candidate.Height + 1);
-            if (randomValue < cumulativeWeight)
-            {
-                return candidate;
-            }
+            cumulativeWeight += candidate.Height + 1;
+            if (randomValue < cumulativeWeight) return candidate;
         }
 
-        return candidates.First(); // Fallback
+        return candidates.First();
     }
 
     public int CalculateDamage(int incomingDamage, Effect effect)
     {
-        // Wet Bandit ігнорує воду (заморозку)
-        if (effect == Effect.FreezeEffect)
-        {
-            return 0;
-        }
+        if (effect == Effect.FreezeEffect) return 0;
         return incomingDamage;
     }
 }

@@ -6,12 +6,12 @@ namespace PawsOff.Characters.Defenders.Decorator;
 
 public class ShieldDecorator : DefenderDecorator
 {
-    public int ShieldHP { get; private set; }
-
     public ShieldDecorator(IDefender innerDefender, int shieldHp) : base(innerDefender)
     {
         ShieldHP = shieldHp;
     }
+
+    public int ShieldHP { get; private set; }
 
     public override void TakeDamage(int damage)
     {
@@ -35,7 +35,7 @@ public class ShieldDecorator : DefenderDecorator
     {
         if (ShieldHP > 0)
         {
-            Color shieldTint = Color.Lerp(tint, Color.Yellow, 0.5f);
+            var shieldTint = Color.Lerp(tint, Color.Yellow, 0.5f);
 
             base.Draw(spriteBatch, shieldTint);
         }

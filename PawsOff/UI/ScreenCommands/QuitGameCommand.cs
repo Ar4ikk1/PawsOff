@@ -1,20 +1,19 @@
 ﻿using Microsoft.Xna.Framework;
 using PawsOff.Interfaces;
 
-namespace PawsOff.UI.ScreenCommands
+namespace PawsOff.UI.ScreenCommands;
+
+public class QuitGameCommand : ICommand
 {
-    public class QuitGameCommand : ICommand
+    private readonly Game _gameInstance;
+
+    public QuitGameCommand(Game gameInstance)
     {
-        private Game _gameInstance;
+        _gameInstance = gameInstance;
+    }
 
-        public QuitGameCommand(Game gameInstance)
-        {
-            _gameInstance = gameInstance;
-        }
-
-        public void Execute()
-        {
-            _gameInstance.Exit();
-        }
+    public void Execute()
+    {
+        _gameInstance.Exit();
     }
 }

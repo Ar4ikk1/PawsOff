@@ -12,50 +12,50 @@ namespace PawsOff.Characters.Cats;
 
 public class BaseCat : ICat
 {
-    private ISpriteFlyweight _flyweight;
-    
-    public RoomNode TargetNode { get; set; }
-    public RoomNode PreviousNode { get; set; } // ДОДАНО: Пам'ятаємо попередню ноду для розвороту
-    
-    public int Power { get; private set; }
-    public Color Tint { get; set; } = Color.White;
-    public bool IsImmuneTo(Effect effect) => _currentState.IsImmuneTo(this, effect);
-    
+    private readonly ISpriteFlyweight _flyweight;
+
     private ICatState _currentState;
-    
-    public ILevelMediator Mediator { get; private set; }
-    public Rectangle Hitbox { get; private set; }
-    public Vector2 ExactPosition { get; private set; }
-    public float Step { get; private set; }
-    public int Patience { get; set; }
-    public Guid Id { get; }
-    public Vector2 Position => Hitbox.Location.ToVector2();
 
 
     public BaseCat(ILevelMediator mediator, SharedSpriteFlyweight flyweight, int patience, float step,
-         RoomNode targetNode, int power, Rectangle hitbox, Guid id, ICatAdvancingStrategy advancingStrategy)
+        RoomNode targetNode, int power, Rectangle hitbox, Guid id, ICatAdvancingStrategy advancingStrategy)
     {
         Mediator = mediator;
         _flyweight = flyweight;
         Patience = patience;
         Step = step;
-        
+
         TargetNode = targetNode;
-        PreviousNode = targetNode; // Ініціалізуємо
-        
+        PreviousNode = targetNode;
+
         Power = power;
         Hitbox = hitbox;
         ExactPosition = hitbox.Location.ToVector2();
         Id = id;
-        
+
         _currentState = new AdvancingState(advancingStrategy);
     }
 
-    public void ChangeState(ICatState newState)
+    public RoomNode TargetNode { get; set; }
+    public RoomNode PreviousNode { get; set; }
+
+    public int Power { get; private set; }
+
+    public ILevelMediator Mediator { get; private set; }
+    public Vector2 ExactPosition { get; private set; }
+    public float Step { get; private set; }
+    public int Patience { get; set; }
+    public Color Tint { get; set; } = Color.White;
+
+    public bool IsImmuneTo(Effect effect)
     {
-        _currentState = newState;
+        return _currentState.IsImmuneTo(this, effect);
     }
-    
+
+    public Rectangle Hitbox { get; private set; }
+    public Guid Id { get; }
+    public Vector2 Position => Hitbox.Location.ToVector2();
+
     public int Attack()
     {
         return _currentState.Attack(this);
@@ -82,10 +82,19 @@ public class BaseCat : ICat
         _flyweight.Draw(spriteBatch, Hitbox, Tint);
     }
 
+    public void ChangeState(ICatState newState)
+    {
+        _currentState = newState;
+    }
+
     public override bool Equals(object obj)
     {
         if (obj != null && obj is ICat other) return Id == other.Id;
         return false;
     }
-    public override int GetHashCode() => Id.GetHashCode();
+
+    public override int GetHashCode()
+    {
+        return Id.GetHashCode();
+    }
 }

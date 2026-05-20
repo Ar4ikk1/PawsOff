@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using PawsOff.Input;
@@ -6,53 +7,55 @@ using PawsOff.Interfaces;
 using PawsOff.UI.Buttons;
 using PawsOff.UI.ScreenCommands;
 using PawsOff.UI.TexturesFlyweight;
-using System.Collections.Generic;
 
-namespace PawsOff.UI.ScreenStates
+namespace PawsOff.UI.ScreenStates;
+
+public class LevelSelectScreenState : BaseGameState
 {
-    public class LevelSelectScreenState : BaseGameState
+    private readonly Game _gameInstance;
+    private readonly GameUIMediator _mediator;
+
+    public LevelSelectScreenState(ScreenContext context, GameUIMediator mediator, Game GameInstance,
+        SpriteFlyweightFactory flyweightFactory) : base(context, flyweightFactory)
     {
-        private GameUIMediator _mediator;
-        private Game _gameInstance;
+        _gameInstance = GameInstance;
+        _mediator = mediator;
+    }
 
-        public LevelSelectScreenState(ScreenContext context, GameUIMediator mediator, Game GameInstance, SpriteFlyweightFactory flyweightFactory) : base(context, flyweightFactory)
+    public override void Enter()
+    {
+        _backgroundSprite = _flyweightFactory.GetFlyweight("levelMenu");
+
+        ICommand backCommand = new ChangeScreenCommand(_context,
+            new MainMenuState(_context, _mediator, _gameInstance, _flyweightFactory));
+
+        ICommand level1Command = new ChangeScreenCommand(_context,
+            new GameplayState(_context, _mediator, _gameInstance, 1, _flyweightFactory));
+
+        ICommand level2Command = new ChangeScreenCommand(_context,
+            new GameplayState(_context, _mediator, _gameInstance, 2, _flyweightFactory));
+
+        var buttons = new List<UIButton>
         {
-            _gameInstance = GameInstance;
-            _mediator = mediator;
-        }
+            new(_mediator, new Rectangle(663, 338, 490, 162), level1Command),
+            new(_mediator, new Rectangle(663, 555, 490, 162), level2Command),
+            new(_mediator, new Rectangle(663, 782, 490, 162), backCommand)
+        };
 
-        public override void Enter()
+        var keys = new List<KeyboardKey>
         {
-            _backgroundSprite = _flyweightFactory.GetFlyweight("levelMenu");
+            new(_mediator, Keys.Escape, backCommand)
+        };
 
-            ICommand backCommand = new ChangeScreenCommand(_context, new MainMenuState(_context, _mediator, _gameInstance, _flyweightFactory));
+        _mediator.SetCurrentScreenElements(buttons, keys);
+    }
 
-            ICommand level1Command = new ChangeScreenCommand(_context, new GameplayState(_context, _mediator, _gameInstance, 1, _flyweightFactory));
+    public override void Update(GameTime gameTime)
+    {
+    }
 
-            ICommand level2Command = new ChangeScreenCommand(_context, new GameplayState(_context, _mediator, _gameInstance, 2, _flyweightFactory));
-
-            List<UIButton> buttons = new List<UIButton>
-            {
-                new UIButton(_mediator, new Rectangle(663, 338, 490, 162), level1Command),
-                new UIButton(_mediator, new Rectangle(663, 555, 490, 162), level2Command),
-                new UIButton(_mediator, new Rectangle(663, 782, 490, 162), backCommand)
-            };
-
-            List<KeyboardKey> keys = new List<KeyboardKey>
-            {
-                new KeyboardKey(_mediator, Keys.Escape, backCommand)
-            };
-
-            _mediator.SetCurrentScreenElements(buttons, keys);
-        }
-
-        public override void Update(GameTime gameTime)
-        {
-        }
-
-        public override void Draw(SpriteBatch spriteBatch)
-        {
-            base.Draw(spriteBatch);
-        }
+    public override void Draw(SpriteBatch spriteBatch)
+    {
+        base.Draw(spriteBatch);
     }
 }

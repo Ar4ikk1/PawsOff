@@ -4,8 +4,8 @@ namespace PawsOff.Level.Scenario;
 
 public class ScenarioStep
 {
-    private ICommand _command;
-    private float _maximumTimeout; // Змінили на float
+    private readonly ICommand _command;
+    private readonly float _maximumTimeout;
 
     public ScenarioStep(ICommand command, float maximumTimeout)
     {
@@ -18,7 +18,7 @@ public class ScenarioStep
         _command.Execute();
     }
 
-    public bool IsReady(float currentTimeout) // Змінили на float
+    public bool IsReady(float currentTimeout)
     {
         return currentTimeout >= _maximumTimeout;
     }

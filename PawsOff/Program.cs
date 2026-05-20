@@ -1,2 +1,4 @@
-﻿using var game = new PawsOff.Game1();
+﻿using PawsOff;
+
+using var game = new Game1();
 game.Run();

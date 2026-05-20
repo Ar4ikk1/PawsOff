@@ -8,14 +8,14 @@ public interface IProjectile
 {
     Guid Id { get; }
     Vector2 Position { get; }
+    Rectangle HitBox { get; }
+
+    public Effect AttackEffect { get; }
+    public int AttackPower { get; }
     void Hit();
     void GoTo(Vector2 targetCoordinates);
 
     void Update(GameTime gameTime);
     void Draw(SpriteBatch spriteBatch);
-    Rectangle HitBox { get; }
-
-    public Effect AttackEffect { get; }
-    public int AttackPower { get; }
     public void Disappear();
 }

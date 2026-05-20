@@ -9,39 +9,34 @@ namespace PawsOff.Characters.Cats.FactoryMethod;
 
 public class FluffyFactory : CatFactory
 {
-    public FluffyFactory(ILevelMediator mediator, SpriteFlyweightFactory flyweightFactory) 
+    public FluffyFactory(ILevelMediator mediator, SpriteFlyweightFactory flyweightFactory)
         : base(mediator, flyweightFactory)
     {
     }
 
     public override ICat CreateCat(RoomNode spawnNode)
     {
-        // Характеристики Fluffy
-        int patience = 3;
-        float step = 100f;
-        int power = 1;
-        int width = 100;
-        int height = 77;
-        
-        // Отримуємо спільну текстуру через Flyweight
+        var patience = 3;
+        var step = 100f;
+        var power = 1;
+        var width = 100;
+        var height = 77;
+
         var texture = (SharedSpriteFlyweight)_flyweightFactory.GetFlyweight("fluffy_texture");
-        
-        // Створюємо унікальний Hitbox на основі точки спавну
+
         var hitbox = new Rectangle((int)spawnNode.Position.X, (int)spawnNode.Position.Y, width, height);
-        
-        // Підключаємо стратегію для Fluffy
+
         var strategy = new FluffyAdvancingStrategy();
 
-        // Збираємо кота
         var cat = new BaseCat(
-            _mediator, 
-            texture, 
-            patience, 
-            step, 
-            spawnNode, 
-            power, 
-            hitbox, 
-            Guid.NewGuid(), 
+            _mediator,
+            texture,
+            patience,
+            step,
+            spawnNode,
+            power,
+            hitbox,
+            Guid.NewGuid(),
             strategy
         );
 
