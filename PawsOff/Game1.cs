@@ -39,7 +39,7 @@ public class Game1 : Game
         _mediator.SetInputController(_inputController);
         _flyweightFactory = new SpriteFlyweightFactory(Content);
 
-        string[] initialTextures = { "background", "levelMenu", "level", "pause" };
+        string[] initialTextures = { "background", "levelMenu", "level", "pause", "lose", "win" };
         _flyweightFactory.PreloadTextures(initialTextures);
 
         _screenContext = new ScreenContext();
