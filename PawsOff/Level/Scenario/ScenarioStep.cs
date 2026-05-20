@@ -5,13 +5,11 @@ namespace PawsOff.Level.Scenario;
 public class ScenarioStep
 {
     private ICommand _command;
-    private int _minNumberOfCats;
-    private int _maximumTimeout;
+    private float _maximumTimeout; // Змінили на float
 
-    public ScenarioStep(ICommand command, int minNumberOfCats, int maximumTimeout)
+    public ScenarioStep(ICommand command, float maximumTimeout)
     {
         _command = command;
-        _minNumberOfCats = minNumberOfCats;
         _maximumTimeout = maximumTimeout;
     }
 
@@ -20,8 +18,8 @@ public class ScenarioStep
         _command.Execute();
     }
 
-    public bool IsReady(int currentNumberOfCats, int currentTimeout)
+    public bool IsReady(float currentTimeout) // Змінили на float
     {
-        return currentNumberOfCats <= _minNumberOfCats || currentTimeout >= _maximumTimeout;
+        return currentTimeout >= _maximumTimeout;
     }
 }

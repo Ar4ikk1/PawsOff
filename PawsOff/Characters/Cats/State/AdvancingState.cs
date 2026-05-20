@@ -7,35 +7,36 @@ public class AdvancingState : ICatState
 {
     private ICatAdvancingStrategy _strategy;
     public bool IsImmuneTo(BaseCat cat, Effect effect) => _strategy.IsImmuneTo(effect);
+    
     public AdvancingState(ICatAdvancingStrategy strategy)
     {
         _strategy = strategy;
     }
+    
     public void Update(BaseCat cat, GameTime gameTime)
     {
-        // ПЕРЕВІРКА ДОСЯГНЕННЯ НОДИ
-        if (cat.Hitbox.Contains((int)cat.TargetNode.Position.X, (int)cat.TargetNode.Position.Y))
+        float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
+        float moveDistance = cat.Step * deltaTime;
+        
+        // Змінили перевірку на дистанцію, щоб кіт не проскакував ноди
+        float distanceToNode = Vector2.Distance(cat.ExactPosition, cat.TargetNode.Position);
+
+        if (distanceToNode <= moveDistance || distanceToNode <= 2f)
         {
             if (cat.TargetNode.DistanceToTarget == 0)
             {
-                // TODO: Кіт дійшов до курочки! Сповістити медіатора про програш рівня.
+                cat.Mediator.NotifyCatReachedChicken(cat);
                 return;
             }
 
-            // Делегуємо вибір наступної ноди стратегії
+            cat.PreviousNode = cat.TargetNode;
             cat.TargetNode = _strategy.ChooseNextNode(cat.TargetNode);
         }
 
-        // РУХ ДО ЦІЛІ (логіка ідентична FleeingState, але напрямок до TargetNode)
         Vector2 direction = cat.TargetNode.Position - cat.ExactPosition;
-        
-        if (direction.LengthSquared() > 0.001f)
-        {
-            direction.Normalize();
-        }
+        if (direction.LengthSquared() > 0.001f) direction.Normalize();
 
-        float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
-        Vector2 newExactPosition = cat.ExactPosition + direction * cat.Step * deltaTime;
+        Vector2 newExactPosition = cat.ExactPosition + direction * moveDistance;
 
         var targetCoords = new Rectangle(
             (int)System.Math.Round(newExactPosition.X),
@@ -43,14 +44,13 @@ public class AdvancingState : ICatState
             cat.Hitbox.Width, 
             cat.Hitbox.Height);
 
-        cat.Mediator.CheckCatGoTo(cat, targetCoords);
+        // Передаємо обидві координати
+        cat.Mediator.CheckCatGoTo(cat, newExactPosition, targetCoords);
     }
 
     public void TakeDamage(BaseCat cat, int damage, Effect effect)
     {
-        // Стратегія визначає, скільки реальної шкоди отримав кіт
         int actualDamage = _strategy.CalculateDamage(damage, effect);
-        
         cat.Patience -= actualDamage;
         
         if (cat.Patience <= 0)
@@ -58,8 +58,6 @@ public class AdvancingState : ICatState
             cat.ChangeState(new FleeingState());
         }
     }   
-    public int Attack(BaseCat cat)
-    {
-        return cat.Power; 
-    }
+    
+    public int Attack(BaseCat cat) => cat.Power;
 }

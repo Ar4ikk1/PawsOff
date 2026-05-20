@@ -8,7 +8,8 @@ public interface ICat
 {
     public Rectangle Hitbox { get; }
     public int Attack();
-    public void GoTo(Rectangle targetCoords);
+    // Додаємо точну позицію в GoTo, щоб не втрачати міліпікселі руху
+    public void GoTo(Vector2 exactPosition, Rectangle targetCoords);
     public void TakeDamage(int damage, Effect effect = Effect.NullEffect);
     public Guid Id { get; }
     void Update(GameTime gameTime);

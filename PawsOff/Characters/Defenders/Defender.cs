@@ -72,11 +72,10 @@ public class Defender : IDefender
 
     public override bool Equals(object? obj)
     {
-        if (obj is Defender other)
+        if (obj is IDefender other) // Було Defender, стало IDefender
         {
             return Id == other.Id;
         }
-
         return false;
     }
 

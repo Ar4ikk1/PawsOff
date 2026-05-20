@@ -1,6 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
+using PawsOff.Characters.Cats.FactoryMethod;
+using PawsOff.Level.Commands;
 using PawsOff.Level.Graph;
 using PawsOff.Level.Placement;
+using PawsOff.Level.Scenario;
+using PawsOff.Mediator;
 
 namespace PawsOff.Level.LevelBuilders;
 
@@ -86,9 +90,21 @@ public class LevelTwoBuilder : AbstractLevelBuilder
         _targetNodes.Add(node0);
     }
 
-    public override void SetScenarioLevel()
+    public override void SetScenarioLevel(CatFactory fluffyFactory, CatFactory banditFactory, ILevelMediator mediator)
     {
-        //TODO
+        // ХВИЛЯ 1
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 2f));
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 0.8f));
+
+        // ХВИЛЯ 2
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(banditFactory, _startNodes, mediator), 5f));
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 0.8f));
+
+        // ХВИЛЯ 3
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(banditFactory, _startNodes, mediator), 5f));
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(banditFactory, _startNodes, mediator), 1.0f));
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 0.6f));
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 0.6f));
     }
 
     public override void SetSlotsLocationDefenders()

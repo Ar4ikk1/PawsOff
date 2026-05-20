@@ -8,17 +8,21 @@ namespace PawsOff.Mediator;
 
 public interface ILevelMediator
 {
-    public void CheckCatGoTo(ICat cat, Rectangle targetCoords);
+    int CatsCount { get; }
+    bool IsChickenDead { get; }
+    void SetTargetPosition(Vector2 position);
+    void CheckCatGoTo(ICat cat, Vector2 exactPosition, Rectangle targetCoords); // Змінена сигнатура
     void CheckProjectileMovement(IProjectile projectile);
     void TransmitProjectileImpact(IProjectile projectile);
     void NotifyCatDestroyed(ICat cat);
     void NotifyProjectileDestroyed(IProjectile projectile);
     void NotifyDefenderDestroyed(IDefender defender);
+    void NotifyCatReachedChicken(ICat cat);
     ICat GetClosestCatToPosition(Vector2 position);
     ICat GetClosestCatToChicken();
-    public void AddProjectile(IProjectile projectile, ICat target);
-    public void AddCat(ICat cat);
-    public void AddDefender(IDefender defender);
+    void AddProjectile(IProjectile projectile, ICat target);
+    void AddCat(ICat cat);
+    void AddDefender(IDefender defender);
     void Update(GameTime gameTime);
     void Draw(SpriteBatch spriteBatch);
 }

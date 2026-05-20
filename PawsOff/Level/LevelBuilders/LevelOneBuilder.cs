@@ -1,6 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
+using PawsOff.Characters.Cats.FactoryMethod;
+using PawsOff.Level.Commands;
 using PawsOff.Level.Graph;
 using PawsOff.Level.Placement;
+using PawsOff.Level.Scenario;
+using PawsOff.Mediator;
 
 namespace PawsOff.Level.LevelBuilders;
 
@@ -44,9 +48,22 @@ public class LevelOneBuilder : AbstractLevelBuilder
         _targetNodes.Add(node0);
     }
 
-    public override void SetScenarioLevel()
+    public override void SetScenarioLevel(CatFactory fluffyFactory, CatFactory banditFactory, ILevelMediator mediator)
     {
-        //TODO
+        // ХВИЛЯ 1: Один Fluffy (через 3 сек після старту)
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 3f));
+
+        // ХВИЛЯ 2: Два Fluffy
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 5f)); 
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 0.8f)); // Затримка 0.8с
+
+        // ХВИЛЯ 3: Один WetBandit
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(banditFactory, _startNodes, mediator), 5f));
+
+        // ХВИЛЯ 4 (БОС): Три коти з інтервалом
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(banditFactory, _startNodes, mediator), 5f));
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 0.8f));
+        _scenarioLevel.Enqueue(new ScenarioStep(new SpawnCatCommand(fluffyFactory, _startNodes, mediator), 0.8f));
     }
 
     public override void SetSlotsLocationDefenders()

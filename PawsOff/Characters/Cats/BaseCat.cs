@@ -13,7 +13,10 @@ namespace PawsOff.Characters.Cats;
 public class BaseCat : ICat
 {
     private ISpriteFlyweight _flyweight;
-    public RoomNode TargetNode;
+    
+    public RoomNode TargetNode { get; set; }
+    public RoomNode PreviousNode { get; set; } // ДОДАНО: Пам'ятаємо попередню ноду для розвороту
+    
     public int Power { get; private set; }
     public Color Tint { get; set; } = Color.White;
     public bool IsImmuneTo(Effect effect) => _currentState.IsImmuneTo(this, effect);
@@ -36,7 +39,10 @@ public class BaseCat : ICat
         _flyweight = flyweight;
         Patience = patience;
         Step = step;
+        
         TargetNode = targetNode;
+        PreviousNode = targetNode; // Ініціалізуємо
+        
         Power = power;
         Hitbox = hitbox;
         ExactPosition = hitbox.Location.ToVector2();
@@ -55,10 +61,10 @@ public class BaseCat : ICat
         return _currentState.Attack(this);
     }
 
-    public void GoTo(Rectangle targetCoords)
+    public void GoTo(Vector2 exactPosition, Rectangle targetCoords)
     {
         Hitbox = targetCoords;
-        ExactPosition = targetCoords.Location.ToVector2();
+        ExactPosition = exactPosition;
     }
 
     public void TakeDamage(int damage, Effect effect = Effect.NullEffect)
@@ -81,9 +87,5 @@ public class BaseCat : ICat
         if (obj != null && obj is ICat other) return Id == other.Id;
         return false;
     }
-
-    public override int GetHashCode()
-    {
-        return Id.GetHashCode();
-    }
+    public override int GetHashCode() => Id.GetHashCode();
 }

@@ -28,7 +28,7 @@ public class SlowCatDecorator : ICat
     }
 
     public int Attack() => _wrappedCat.Attack();
-    public void GoTo(Rectangle targetCoords) => _wrappedCat.GoTo(targetCoords);
+    public void GoTo(Vector2 exactPosition, Rectangle targetCoords) => _wrappedCat.GoTo(exactPosition, targetCoords);
     public void TakeDamage(int damage, Effect effect = Effect.NullEffect) => _wrappedCat.TakeDamage(damage, effect);
     public bool IsImmuneTo(Effect effect) => _wrappedCat.IsImmuneTo(effect);
 
