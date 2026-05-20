@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using PawsOff.Level.Graph;
 using PawsOff.Level.Placement;
-using PawsOff.Level.Placement.Modifiers;
 
 namespace PawsOff.Level.LevelBuilders;
 
@@ -57,13 +56,13 @@ public class LevelOneBuilder : AbstractLevelBuilder
 
     public override void SetSlotsLocationDefenders()
     {
-        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(190, 950, 100, 20), new NullModifier()));
-        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(425, 850, 100, 20), new NullModifier()));
-        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(670, 610, 100, 20), new NullModifier()));
-        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(870, 600, 100, 20), new NullModifier()));
-        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(1080, 605, 100, 20), new NullModifier()));
-        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(1135, 665, 100, 20), new NullModifier()));
-        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(1255, 710, 100, 20), new NullModifier()));
-        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(1030, 925, 100, 20), new NullModifier()));
+        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(190, 950, 100, 20)));
+        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(425, 850, 100, 20)));
+        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(670, 610, 100, 20)));
+        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(870, 600, 100, 20)));
+        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(1080, 605, 100, 20)));
+        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(1135, 665, 100, 20)));
+        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(1255, 710, 100, 20)));
+        _slotsLocationDefenders.Add(new PlacementSlot(new Rectangle(1030, 925, 100, 20)));
     }
 }
